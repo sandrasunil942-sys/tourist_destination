@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-center" style="background: linear-gradient(to bottom, #ff7e5f, #feb47b); padding: 100px 20px;">
+  <h1 style="font-size: 3rem; font-weight: bold; color: #000;">Let Adventure Begin Here</h1>
+  <p style="font-size: 1.2rem; margin: 15px 0; color: #222;">Crafting Unforgettable Travel Experiences</p>
+  <a href="{% url 'destination_create' %}" class="btn btn-dark btn-lg mt-3">Add New Destination</a>
+</div>
+
+<!-- Destination Cards -->
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">All Tourist Destinations</h2>
+  <div class="row">
+    {% for dest in destinations %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-lg h-100">
+        {% if dest.images.first %}
+          <img src="{{ dest.images.first.image.url }}" class="card-img-top" alt="{{ dest.place_name }}">
+        {% else %}
+          <img src="{% static 'images/no_image.jpg' %}" class="card-img-top" alt="No image">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ dest.place_name }}</h5>
+          <p class="card-text">{{ dest.description|truncatewords:20 }}</p>
+          <a href="{% url 'destination_detail' dest.id %}" class="btn btn-info btn-sm">View</a>
+          <a href="{% url 'destination_update' dest.id %}" class="btn btn-warning btn-sm">Edit</a>
+          <a href="{% url 'destination_delete' dest.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-center">No destinations added yet. Be the first to add!</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
